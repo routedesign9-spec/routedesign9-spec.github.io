@@ -3691,7 +3691,7 @@ var TALISMAN = (function () {
 <script>/* ── Screens ─────────────────────────────────────────────────── */
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-var state = { cal: 'solar', gender: null, profile: null, report: null, saju: null, card: null, match: null, tab: 'year', tz: 'Asia/Seoul', tzLabel: 'Seoul' };
+var state = { cal: 'solar', gender: null, profile: null, report: null, saju: null, card: null, match: null, tab: 'year', tz: 'America/New_York', tzLabel: 'New York' };
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function show(id) {
@@ -3719,7 +3719,23 @@ var TZ_MAJOR = [
   'Asia/Tokyo', 'Australia/Sydney', 'Australia/Melbourne', 'Australia/Brisbane', 'Australia/Perth', 'Pacific/Auckland'
 ];
 var TZ_GROUP = { Asia: 'Asia', America: 'Americas', Europe: 'Europe', Africa: 'Africa', Australia: 'Australia', Pacific: 'Pacific', Atlantic: 'Atlantic', Indian: 'Indian', Arctic: 'Arctic' };
-
+/* This is the English build: the birth place starts on the reader's own zone,
+   and when that zone is not in the list (or cannot be read) it starts on New York. */
+var TZ_FALLBACK = 'America/New_York';
+var TZ_FALLBACK_OFF = -300; /* minutes east of UTC — Eastern Standard Time */
+/* zone names a browser may report that differ from the canonical list entry */
+var TZ_ALIAS = {
+  'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Dacca': 'Asia/Dhaka', 'Asia/Rangoon': 'Asia/Yangon',
+  'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Thimbu': 'Asia/Thimphu',
+  'Asia/Chungking': 'Asia/Chongqing', 'Asia/Ulan_Bator': 'Asia/Ulaanbaatar',
+  'Europe/Kiev': 'Europe/Kyiv', 'Europe/Uzhgorod': 'Europe/Kyiv',
+  'Europe/Zaporozhye': 'Europe/Kyiv', 'Atlantic/Faeroe': 'Atlantic/Faroe',
+  'America/Buenos_Aires': 'America/Argentina/Buenos_Aires', 'America/Cordoba': 'America/Argentina/Cordoba',
+  'America/Mendoza': 'America/Argentina/Mendoza', 'America/Godthab': 'America/Nuuk',
+  'America/Indianapolis': 'America/Indiana/Indianapolis', 'America/Louisville': 'America/Kentucky/Louisville',
+  'America/Atka': 'America/Adak', 'Pacific/Ponape': 'Pacific/Pohnpei', 'Pacific/Truk': 'Pacific/Chuuk',
+  'Pacific/Samoa': 'Pacific/Pago_Pago', 'Africa/Asmera': 'Africa/Asmara', 'Asia/Istanbul': 'Europe/Istanbul'
+};
 function cityOf(iana) { return iana.split('/').pop().replace(/_/g, ' '); }
 function zoneParts(iana, ts) {
   var dtf = new Intl.DateTimeFormat('en-US', { timeZone: iana, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -3729,7 +3745,7 @@ function zoneParts(iana, ts) {
 }
 /* minutes east of UTC for a local wall-clock time in a zone */
 function zoneOffset(iana, y, m, d, hh) {
-  if (!iana) return 540;
+  if (!iana) return TZ_FALLBACK_OFF;
   try {
     var target = Date.UTC(y, m - 1, d, hh, 0, 0), guess = target;
     for (var i = 0; i < 2; i++) {
@@ -3739,7 +3755,17 @@ function zoneOffset(iana, y, m, d, hh) {
     }
     var fin = zoneParts(iana, guess);
     return Math.round((Date.UTC(fin.y, fin.m - 1, fin.d, fin.h, fin.mi) - guess) / 60000);
-  } catch (e) { return 540; }
+  } catch (e) { return TZ_FALLBACK_OFF; }
+}
+/* the zone this device is in, if our list has it (through an alias if need be) */
+function detectTz(valid) {
+  var d = '';
+  try { d = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { d = ''; }
+  if (!d) return '';
+  var a = TZ_ALIAS[d];       /* older engines still report Calcutta, Kiev… */
+  if (a && valid[a]) return a;
+  if (valid[d]) return d;
+  return '';
 }
 function fmtOffset(min) {
   var s = min < 0 ? '−' : '+', a = Math.abs(min);
@@ -3752,35 +3778,37 @@ function fmtOffset(min) {
   try {
     if (Intl.supportedValuesOf) all = Intl.supportedValuesOf('timeZone');
   } catch (e) { all = []; }
-  var groups = {}, seen = {}, valid = { 'Asia/Seoul': 1 };
+  var groups = {}, seen = {}, valid = {};
   function add(z) {
+    z = TZ_ALIAS[z] || z;    /* legacy name → the canonical entry we list */
     if (seen[z]) return;
     seen[z] = 1; valid[z] = 1;
     var g = TZ_GROUP[z.split('/')[0]] || 'Other';
     (groups[g] = groups[g] || []).push(z);
   }
-  TZ_MAJOR.forEach(function (z) { if (z !== 'Asia/Seoul') add(z); });
-  all.forEach(function (z) { if (z !== 'Asia/Seoul') add(z); });
+  TZ_MAJOR.forEach(add);
+  all.forEach(add);
+  if (!valid[TZ_FALLBACK]) add(TZ_FALLBACK);
   var order = ['Americas', 'Europe', 'Asia', 'Australia', 'Pacific', 'Africa'];
   var names = Object.keys(groups).sort(function (a, b) {
     var ia = order.indexOf(a), ib = order.indexOf(b);
     if (ia < 0) ia = 99; if (ib < 0) ib = 99;
     return ia - ib || a.localeCompare(b);
   });
-  var html = '<option value="Asia/Seoul">Seoul · Korea Standard Time</option>';
+  /* no country is pinned to the top: the groups run Americas first, then Europe. */
+  var html = '';
   names.forEach(function (g) {
     html += '<optgroup label="' + g + '">';
     groups[g].forEach(function (z) {
       var region = z.split('/')[0];
-      html += '<option value="' + z + '">' + cityOf(z) + (region === g ? '' : ' · ' + region) + '</option>';
+      html += '<option value="' + z + '">' + cityOf(z) + (TZ_GROUP[region] === g ? '' : ' · ' + region) + '</option>';
     });
     html += '</optgroup>';
   });
   sel.innerHTML = html;
-  /* default: this device's zone, else Seoul */
-  var detected = '';
-  try { detected = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { detected = ''; }
-  sel.value = (detected && valid[detected]) ? detected : 'Asia/Seoul';
+  /* default: this device's zone, else New York */
+  var dz = detectTz(valid);
+  sel.value = (dz && valid[dz]) ? dz : TZ_FALLBACK;
   state.tz = sel.value; state.tzLabel = cityOf(state.tz);
   updateTzNote();
 })();
@@ -4016,7 +4044,7 @@ function readForm() {
   var parts = dv.split('-').map(Number);
   var tv = $('#fTime').value;
   var hour = tv === '' ? null : parseInt(tv, 10);
-  var tzName = $('#fTz').value || 'Asia/Seoul';
+  var tzName = $('#fTz').value || TZ_FALLBACK;
   var off = zoneOffset(tzName, parts[0], parts[1], parts[2], hour === null ? 12 : hour);
   return {
     name: name, y: parts[0], m: parts[1], d: parts[2],
