@@ -1057,5 +1057,278 @@
   "cover": "assets/img/cases/munsu-essiang-37/cover.jpg",
   "ohou": "https://contents.ohou.se/projects/212078",
   "dupOf": ""
+ },
+ "224510855421": {
+  "slug": "ulsan-office-meeting-room",
+  "title": "울산 사무실 인테리어 | 기존 사무실 내 회의 공간 조성 공사 (유리 가벽·컬러 유리 칠판)",
+  "category": "오피스",
+  "region": "울산",
+  "district": "울산",
+  "complex": "울산 사무실 회의공간",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "부분 시공",
+  "tags": [
+   "가벽·파티션",
+   "필름",
+   "도배"
+  ],
+  "styles": [
+   "우드·화이트"
+  ],
+  "buildingAge": "",
+  "created": "2026-12-10",
+  "url": "/portfolio/ulsan-office-meeting-room/",
+  "thumb": "assets/img/cases/ulsan-office-meeting-room/thumb.jpg",
+  "cover": "assets/img/cases/ulsan-office-meeting-room/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "223847815698": {
+  "slug": "seoul-game-company-office",
+  "title": "게임 개발 회사 사무실 인테리어 [센스 있는 휴게공간]",
+  "category": "오피스",
+  "region": "서울",
+  "district": "서울",
+  "complex": "서울 게임 개발 회사",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "전체 시공",
+  "tags": [
+   "조명",
+   "가벽·파티션"
+  ],
+  "styles": [
+   "블루"
+  ],
+  "buildingAge": "",
+  "created": "2025-04-27",
+  "url": "/portfolio/seoul-game-company-office/",
+  "thumb": "assets/img/cases/seoul-game-company-office/thumb.jpg",
+  "cover": "assets/img/cases/seoul-game-company-office/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "223726962602": {
+  "slug": "ujeong-beer-house",
+  "title": "누구나 편하게! 울산 우리 동네 맥주집 인테리어",
+  "category": "상가",
+  "region": "울산 중구",
+  "district": "울산 중구 우정동",
+  "complex": "우정 맥주",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "전체 시공",
+  "tags": [
+   "페인트",
+   "조명"
+  ],
+  "styles": [
+   "그린"
+  ],
+  "buildingAge": "",
+  "created": "2025-01-15",
+  "url": "/portfolio/ujeong-beer-house/",
+  "thumb": "assets/img/cases/ujeong-beer-house/thumb.jpg",
+  "cover": "assets/img/cases/ujeong-beer-house/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "222982259155": {
+  "slug": "okdong-womens-clothing-store",
+  "title": "울산 옥동 신정동 여성복 매장 인테리어",
+  "category": "상가",
+  "region": "울산 남구",
+  "district": "울산 남구 옥동·신정동",
+  "complex": "옥동 여성복 매장",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "전체 시공",
+  "tags": [
+   "조명",
+   "바닥"
+  ],
+  "styles": [
+   "화이트·골드"
+  ],
+  "buildingAge": "",
+  "created": "2023-01-12",
+  "url": "/portfolio/okdong-womens-clothing-store/",
+  "thumb": "assets/img/cases/okdong-womens-clothing-store/thumb.jpg",
+  "cover": "assets/img/cases/okdong-womens-clothing-store/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "222978823767": {
+  "slug": "okdong-labor-office",
+  "title": "울산 옥동 노무사 사무실 인테리어",
+  "category": "오피스",
+  "region": "울산 남구",
+  "district": "울산 남구 옥동",
+  "complex": "옥동 노무사 사무실",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "부분 시공",
+  "tags": [
+   "페인트",
+   "조명"
+  ],
+  "styles": [
+   "그린"
+  ],
+  "buildingAge": "",
+  "created": "2023-01-09",
+  "url": "/portfolio/okdong-labor-office/",
+  "thumb": "assets/img/cases/okdong-labor-office/thumb.jpg",
+  "cover": "assets/img/cases/okdong-labor-office/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "222975108170": {
+  "slug": "samsan-jungle-story-bar",
+  "title": "울산 삼산동 바 ‘정글스토리’인테",
+  "category": "상가",
+  "region": "울산 남구",
+  "district": "울산 남구 삼산동",
+  "complex": "삼산동 바 정글스토리",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "전체 시공",
+  "tags": [
+   "조명",
+   "아트월"
+  ],
+  "styles": [
+   "내추럴"
+  ],
+  "buildingAge": "",
+  "created": "2023-01-04",
+  "url": "/portfolio/samsan-jungle-story-bar/",
+  "thumb": "assets/img/cases/samsan-jungle-story-bar/thumb.jpg",
+  "cover": "assets/img/cases/samsan-jungle-story-bar/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "222444775961": {
+  "slug": "daegu-dongseongro-luxury-shop",
+  "title": "중고명품샵 2층상가 인테리어",
+  "category": "상가",
+  "region": "대구",
+  "district": "대구 중구 동성로",
+  "complex": "대구 동성로 중고명품샵",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "전체 시공",
+  "tags": [
+   "조명",
+   "바닥"
+  ],
+  "styles": [
+   "웜그레이·카키"
+  ],
+  "buildingAge": "",
+  "created": "2021-07-25",
+  "url": "/portfolio/daegu-dongseongro-luxury-shop/",
+  "thumb": "assets/img/cases/daegu-dongseongro-luxury-shop/thumb.jpg",
+  "cover": "assets/img/cases/daegu-dongseongro-luxury-shop/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "222061275565": {
+  "slug": "samsan-100-office",
+  "title": "[울산인테리어] 삼산동 100평형 사무실인테리어 /루트디자인",
+  "category": "오피스",
+  "region": "울산 남구",
+  "district": "울산 남구 삼산동",
+  "complex": "삼산동 사무실",
+  "area": "100평",
+  "pyeongGroup": "50평대 이상",
+  "work": "전체 시공",
+  "tags": [
+   "조명",
+   "가벽·파티션"
+  ],
+  "styles": [
+   "블루"
+  ],
+  "buildingAge": "",
+  "created": "2020-08-15",
+  "url": "/portfolio/samsan-100-office/",
+  "thumb": "assets/img/cases/samsan-100-office/thumb.jpg",
+  "cover": "assets/img/cases/samsan-100-office/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "221753486985": {
+  "slug": "ujeong-cafe-workaholic",
+  "title": "울산 우정혁신도시 카페워커홀릭 인테리어",
+  "category": "상가",
+  "region": "울산 중구",
+  "district": "울산 중구 우정혁신도시",
+  "complex": "카페 워커홀릭",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "전체 시공",
+  "tags": [
+   "조명"
+  ],
+  "styles": [
+   "화이트"
+  ],
+  "buildingAge": "",
+  "created": "2019-12-29",
+  "url": "/portfolio/ujeong-cafe-workaholic/",
+  "thumb": "assets/img/cases/ujeong-cafe-workaholic/thumb.jpg",
+  "cover": "assets/img/cases/ujeong-cafe-workaholic/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "221315852485": {
+  "slug": "ulsan-cafe-eternal",
+  "title": "[울산 카페인테리어] 일본식 디저트카페 ‘이터널’ / 루트디자인",
+  "category": "상가",
+  "region": "울산",
+  "district": "울산",
+  "complex": "카페 이터널",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "전체 시공",
+  "tags": [
+   "조명"
+  ],
+  "styles": [
+   "그린"
+  ],
+  "buildingAge": "",
+  "created": "2018-07-09",
+  "url": "/portfolio/ulsan-cafe-eternal/",
+  "thumb": "assets/img/cases/ulsan-cafe-eternal/thumb.jpg",
+  "cover": "assets/img/cases/ulsan-cafe-eternal/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
+ },
+ "221305378903": {
+  "slug": "samsan-drawing-station-kids-cafe",
+  "title": "[울산 인테리어 루트디자인] 울산 드로잉 키즈카페 / 드로잉정거장 / 인테리어",
+  "category": "상가",
+  "region": "울산 남구",
+  "district": "울산 남구 삼산동",
+  "complex": "드로잉 키즈카페 드로잉정거장",
+  "area": "",
+  "pyeongGroup": "기타",
+  "work": "전체 시공",
+  "tags": [
+   "조명"
+  ],
+  "styles": [
+   "화이트"
+  ],
+  "buildingAge": "",
+  "created": "2018-06-24",
+  "url": "/portfolio/samsan-drawing-station-kids-cafe/",
+  "thumb": "assets/img/cases/samsan-drawing-station-kids-cafe/thumb.jpg",
+  "cover": "assets/img/cases/samsan-drawing-station-kids-cafe/cover.jpg",
+  "ohou": "",
+  "dupOf": ""
  }
 }
