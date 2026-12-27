@@ -49,4 +49,4 @@ Allow: /
 User-agent: NaverBot
 Allow: /
 
-Sitemap: https://routedesign9-spec.github.io/routedesign/sitemap.xml
+Sitemap: https://routedesign.kr/sitemap.xml
